@@ -53,3 +53,20 @@ nav a {
   flex-wrap:wrap;
   justify-content:center;
 }
+
+
+.search-box {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.search-input {
+  width: 300px;
+  padding: 12px 18px;
+  font-size: 16px;
+  border: 2px solid lightgray;
+  border-radius: 25px;
+  outline: none;
+}
+
+

@@ -50,6 +50,25 @@ function App() {
 
   const [etudiants ,setEtudiants]=useState(etudiants1);
   const[recherche,setRecherche]=useState("");
+  const [etudiantAModifier,setEtudiantAModifier]=useState(null);
+
+
+
+  function modifierEtudiant(etudiant){
+      setEtudiantAModifier(etudiant)
+  }
+
+
+  const enregistrerModification=(etudiantModifie) => {
+  setEtudiants((anciensEtudiants) =>
+    anciensEtudiants.map((etudiant) =>
+      etudiant.id === etudiantAModifier.id ? { ...etudiantModifie, id: etudiant.id } : etudiant,) ,
+    
+  );
+
+  setEtudiantAModifier(null);
+}
+
 
   const functionSupp=(id)=>{
       setEtudiants(etudiants.filter((etudiant)=>etudiant.id!==id));
@@ -85,6 +104,7 @@ function App() {
       <div>
     <input
       type="text"
+      className="search-input"
       placeholder="Rechercher par filliere..."
       value={recherche}
       onChange={(e) => setRecherche(e.target.value)}
@@ -92,23 +112,20 @@ function App() {
     </div>
     
 
-      <StudentForm onAjouter={ajouterStudents}/>
+      <StudentForm 
+      key={etudiantAModifier ? etudiantAModifier.id : "new"}
+      onAjouter={ajouterStudents}  
+      etudiantAModifier={etudiantAModifier} 
+      OnModifierEtudiant={enregistrerModification}
+      />  
 
 
       <div className="student-list">
       {etudiantsFiltres.map ((etudiant) => ( <StudentCard2 
-            id={etudiant.id}
-            prenom={etudiant.prenom}
-            nom={etudiant.nom}
-            email={etudiant.email}
             key={etudiant.email}
-            telephone={etudiant.telephone}
-            filiere={etudiant.filiere}
-            anneeEtude={etudiant.anneeEtude}
-            groupe={etudiant.groupe}
-            ville={etudiant.ville}
-            image={etudiant.image}
+            etudiant={etudiant}
             onSupprimer={functionSupp}
+            etudiantAModifier={modifierEtudiant}
         />
       ))}
       </div>

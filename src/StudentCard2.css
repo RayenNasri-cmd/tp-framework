@@ -1,35 +1,43 @@
-.photo{
-    width: 150px;
-    height: 150px;
-    border-radius: 50%;
-    object-fit: cover;
+.photo {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
-
-.student-titre{
-    color:lightblue;
+.student-titre {
+  color: lightblue;
 }
 
-.contact{
-    background-color: lightblue;
-    width:100px;
-    padding:15px;
-    margin:15px;
-    border:4px solid lightblue;
-    border-radius: 10%;
+button {
+  padding: 12px 18px;
+  margin: 8px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
 }
 
-.basculer{
-    background-color: tan;
-    padding: 15px;
-    margin: 15px 0;
-    border-radius: 10%;
+button:hover {
+  opacity: 0.85;
 }
 
-.supprimer{
-    background-color:lightpink;
-    width:100px;
-    padding:15px;
-    border: 4px solid lightpink;
-    border-radius: 10%;
+.contact {
+  background-color: lightblue;
+  color: black;
+}
+
+.basculer {
+  background-color: tan;
+  color: black;
+}
+
+.modifier {
+  background-color: orange;
+  color: white;
+}
+
+.supprimer {
+  background-color: lightpink;
+  color: black;
 }
